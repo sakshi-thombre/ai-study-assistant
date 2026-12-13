@@ -1,6 +1,7 @@
 import io
 import os
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -82,6 +83,20 @@ class StudyTests(TestCase):
 
 
 class WorkspaceTests(TestCase):
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"})
+    @patch("study.generate_sheet")
+    @patch("streamlit.file_uploader")
+    def test_valid_pdf_reaches_generation(self, uploader, generate):
+        uploader.return_value = SimpleNamespace(name="test.pdf", getvalue=lambda: pdf_bytes("PDF source"))
+        generate.return_value = sample_sheet("Quick recap")
+        app = AppTest.from_file(str(APP)).run()
+        app.get("button_group")[0].set_value("Upload PDF").run()
+        self.assertTrue(any("test.pdf · 1 page" in caption.value for caption in app.caption))
+        app.button[0].click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(generate.call_args.args[0], "PDF source")
+        self.assertEqual(len(app.expander), 2)
+
     @patch("study.genai.Client")
     def test_sample_formats_require_no_gemini_call(self, client):
         app = AppTest.from_file(str(APP)).run()

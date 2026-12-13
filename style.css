@@ -85,15 +85,18 @@
 }
 .study-section {
     border-top: 1px solid #eee3e7;
-    padding: .65rem 0 .15rem;
+    padding: .95rem 0 .6rem;
 }
 .study-section h3 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.32rem;
     font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 .35rem;
     padding: 0;
 }
 .study-section ul {
+    margin: 0 0 .35rem;
     padding-left: 1.3rem;
 }
 .study-section li {

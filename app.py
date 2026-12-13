@@ -51,9 +51,13 @@ def inspect_upload(upload):
 def render_sheet(sheet, style, label, is_sample):
     st.subheader("Study sheet", anchor=False)
     st.caption(f"{style} · {label}")
+    sections = []
     for section in sheet.sections:
         points = "".join(f"<li>{escape(point)}</li>" for point in section.points)
-        st.html(f'<section class="study-section"><h3>{escape(section.heading)}</h3><ul>{points}</ul></section>')
+        sections.append(
+            f'<section class="study-section"><h3>{escape(section.heading)}</h3><ul>{points}</ul></section>'
+        )
+    st.html("".join(sections))
 
     if sheet.practice:
         st.markdown("### Practice questions")
